@@ -26,7 +26,41 @@ This project is designed as a production-style backend with clean architecture, 
 
 ---
 
-## 3. Running Locally
+## 3. Architecture Decisions
+
+### Structure
+
+* **Routes → Controllers → Database**
+* Keeps responsibilities clear and code maintainable
+
+### Database
+
+* Used **Knex instead of ORM**
+
+  * More control over SQL
+  * Simpler for this scope
+* Used **UUIDs**
+
+  * Better for distributed systems
+  * Avoids predictable IDs
+
+### Authentication
+
+* Stateless **JWT-based auth**
+* Token includes:
+
+  * `user_id`
+  * `email`
+* Expiry: **24 hours**
+
+### Error Handling
+
+* Centralized error middleware
+* Consistent response format
+
+---
+
+## 4. Running Locally
 
 ### Prerequisites
 
@@ -51,7 +85,7 @@ http://localhost:5000
 
 ---
 
-## 4. Database Migrations & Seed
+## 5. Database Migrations & Seed
 
 Migrations and seed data run automatically when the container starts.
 
@@ -64,7 +98,7 @@ npm run seed
 
 ---
 
-## 5. Test Credentials
+## 6. Test Credentials
 
 ```
 Email:    test@example.com
@@ -73,7 +107,7 @@ Password: password123
 
 ---
 
-## 6. API Reference
+## 7. API Reference
 
 ### Auth
 
@@ -167,7 +201,7 @@ Returns:
 
 ---
 
-## 7. Pagination
+## 8. Pagination
 
 Supported on:
 
@@ -196,7 +230,7 @@ Response format:
 
 ---
 
-## 8. Error Handling
+## 9. Error Handling
 
 | Status | Meaning                         |
 | ------ | ------------------------------- |
@@ -218,7 +252,7 @@ Example:
 
 ---
 
-## 9. Docker Setup
+## 10. Docker Setup
 
 The application is fully containerized.
 
@@ -232,3 +266,16 @@ Run everything with:
 ```bash
 docker compose up --build
 ```
+
+---
+
+## 11. What I'd Do With More Time
+
+* Add **integration tests** (Jest + Supertest)
+* Implement **cursor-based pagination**
+* Add **Redis caching**
+* Introduce **RBAC (role-based access control)**
+* Add **Swagger/OpenAPI documentation**
+* Implement **rate limiting & request validation (Joi/Zod)**
+
+---
